@@ -1,37 +1,45 @@
+
 name: Scheduled Drift Monitor & Continuous Training
 
 on:
   schedule:
-    - cron: "0 0 * * 1"  # Every Monday at 00:00 UTC
+    - cron: "0 0 * * 1"
+
   workflow_dispatch:
     inputs:
       simulate_drift:
-        description: "Simulate shifted production data (for demo/testing)?"
+        description: "Simulate shifted production data?"
         type: boolean
         default: false
+
       force_retrain:
-        description: "Force pipeline reproduction regardless of drift status?"
+        description: "Force model retraining?"
         type: boolean
         default: false
 
 permissions:
-  contents: write
+  contents: read
   issues: write
-  pull-requests: write
+
+concurrency:
+  group: scheduled-continuous-training
+  cancel-in-progress: false
 
 env:
-  PYTHON_VERSION: "3.11"
+  PYTHON_VERSION: "3.14"
   MIN_ACCURACY: "0.85"
 
 jobs:
   monitor-and-retrain:
     runs-on: ubuntu-latest
+
     steps:
+
+      # Step 1: Download project files
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
+      # Step 2: Configure Python
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -39,109 +47,173 @@ jobs:
           cache: pip
           cache-dependency-path: requirements-dvc.txt
 
+      # Step 3: Install required libraries
       - name: Install dependencies
-        run: pip install -r requirements-dvc.txt
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt -r requirements-dvc.txt
+          python -m pip install "optuna-integration[mlflow]" tabulate
 
-      - name: Run statistical drift analysis (KS-Test)
+      # Step 4: Prepare reference training dataset
+      - name: Prepare reference training data
+        run: |
+          dvc repro data_preprocessing
+
+      # Step 5: Run demonstration drift monitoring
+      - name: Run statistical drift analysis
         id: run_drift
         env:
-          SIMULATE_DRIFT: ${{ github.event.inputs.simulate_drift }}
-          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+          SIMULATE_DRIFT: ${{ inputs.simulate_drift }}
         run: |
-          ARGS="--generate-sample-data"
-          if [ "$SIMULATE_DRIFT" == "true" ]; then
-            ARGS="$ARGS --simulate-drift"
-          fi
-          python src/monitor_drift.py $ARGS
+          ARGS=(--generate-sample-data --logs data/monitoring/demo_ct.csv)
 
-      - name: Publish drift alert to step summary
+          if [ "$SIMULATE_DRIFT" = "true" ]; then
+            ARGS+=(--simulate-drift)
+          fi
+
+          python src/monitor_drift.py "${ARGS[@]}"
+
+      # Step 6: Publish drift report
+      - name: Publish drift report to job summary
         if: always()
         run: |
           if [ -f reports/drift_alert.md ]; then
+            echo "## Synthetic Data Monitoring Demo" >> "$GITHUB_STEP_SUMMARY"
             cat reports/drift_alert.md >> "$GITHUB_STEP_SUMMARY"
           fi
 
+      # Step 7: Decide whether retraining is required
       - name: Evaluate drift decision gates
         id: evaluate_drift
         env:
-          FORCE_RETRAIN: ${{ github.event.inputs.force_retrain }}
+          FORCE_RETRAIN: ${{ inputs.force_retrain }}
         run: |
           python - <<'PY'
-          import json, os
+          import json
+          import os
 
           with open("reports/drift_report.json") as f:
               report = json.load(f)
 
-          drift_detected = bool(report.get("dataset_drift_detected", False))
-          force = os.environ.get("FORCE_RETRAIN", "false").lower() == "true"
+          drift_detected = bool(
+              report["dataset_drift_detected"]
+          )
+
+          force = os.environ.get(
+              "FORCE_RETRAIN", "false"
+          ).lower() == "true"
+
           should_retrain = drift_detected or force
 
           print(f"Dataset drift detected: {drift_detected}")
-          print(f"Continuous retraining triggered: {should_retrain}")
+          print(f"Retraining triggered: {should_retrain}")
 
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
-              out.write(f"drift_detected={str(drift_detected).lower()}\n")
-              out.write(f"should_retrain={str(should_retrain).lower()}\n")
+              out.write(
+                  f"drift_detected={str(drift_detected).lower()}\n"
+              )
+              out.write(
+                  f"should_retrain={str(should_retrain).lower()}\n"
+              )
           PY
 
+      # Step 8: Create GitHub issue for demo drift
       - name: Create GitHub Issue Alert on Drift
         if: steps.evaluate_drift.outputs.drift_detected == 'true'
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          echo "Emitting GitHub Issue Alert..."
           gh issue create \
-            --title "🚨 [MLOps Alert] Production Data Drift Detected ($(date +'%Y-%m-%d'))" \
-            --body-file reports/drift_alert.md || true
+            --title "[MLOps Demo] Synthetic Data Drift Detected ($(date +'%Y-%m-%d'))" \
+            --body-file reports/drift_alert.md
 
-      - name: Execute Continuous Training (DVC Repro)
+      # Step 9: Retrain the Machine Learning models
+      - name: Execute Continuous Training
         if: steps.evaluate_drift.outputs.should_retrain == 'true'
         run: |
-          echo "Starting automated model retraining pipeline..."
-          pytest tests/ -v
-          dvc repro
+          echo "Starting automated model retraining..."
+          dvc repro --force
           dvc metrics show
 
-      - name: Quality gate validation for retrained champion
+      # Step 10: Execute automated tests
+      - name: Run automated tests
+        if: steps.evaluate_drift.outputs.should_retrain == 'true'
+        run: |
+          python -m pytest tests/ -v
+
+      # Step 11: Validate retrained model quality
+      - name: Quality gate validation
         if: steps.evaluate_drift.outputs.should_retrain == 'true'
         run: |
           python - <<'PY'
-          import json, os, sys, yaml
-          metrics = json.load(open("reports/metrics.json"))
-          selection = json.load(open("reports/model_selection.json"))
-          params = yaml.safe_load(open("params.yaml"))
+          import json
+          import os
+          import sys
+          import yaml
+
+          with open("reports/metrics.json") as f:
+              metrics = json.load(f)
+
+          with open("reports/model_selection.json") as f:
+              selection = json.load(f)
+
+          with open("params.yaml") as f:
+              params = yaml.safe_load(f)
 
           min_acc = float(os.environ["MIN_ACCURACY"])
-          max_gap = float(params["selection"]["max_accuracy_gap_pct"])
 
-          test_acc = metrics["accuracy"]
-          gap = metrics["champion_accuracy_gap_pct"]
+          max_gap = float(
+              params["selection"]["max_accuracy_gap_pct"]
+          )
 
-          print(f"Retrained Champion: {selection['champion']['model_name']}")
-          print(f"Test Accuracy: {test_acc:.4f} (min: {min_acc})")
-          print(f"Overfitting Gap: {gap:.2f}pp (max: {max_gap}pp)")
+          test_acc = metrics["test_accuracy"]
+          gap = metrics["accuracy_gap_pct"]
+
+          champion = selection["champion"]["model_name"]
+
+          print(f"Retrained Champion: {champion}")
+          print(f"Test Accuracy: {test_acc:.4f}")
+          print(f"Minimum Accuracy: {min_acc}")
+          print(f"Overfitting Gap: {gap:.2f} pp")
+          print(f"Maximum Allowed Gap: {max_gap} pp")
 
           if test_acc < min_acc or gap >= max_gap:
-              print("Quality Gate Rejected Retrained Champion!")
+              print("Quality Gate Failed!")
               sys.exit(1)
+
           print("Retrained Champion Passed Quality Gate!")
           PY
 
-      - name: Commit and push retrained artifacts
-        if: steps.evaluate_drift.outputs.should_retrain == 'true'
-        run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add dvc.lock reports/
-          if ! git diff-index --quiet HEAD; then
-            git commit -m "chore(continuous-training): automated retraining following drift detection [skip ci]"
-            git push origin main
-          else
-            echo "Artifacts are identical; no commit necessary."
-          fi
+      # Step 12: Upload monitoring reports
+      - name: Upload drift monitoring reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: drift-monitoring-reports
+          path: |
+            reports/drift_report.json
+            reports/drift_report.html
+            reports/drift_alert.md
+          if-no-files-found: warn
 
+      # Step 13: Upload validated model artifacts
+      - name: Upload retrained model artifacts
+        if: success() && steps.evaluate_drift.outputs.should_retrain == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuous-training-results
+          path: |
+            models/
+            reports/metrics.json
+            reports/model_selection.json
+            reports/model_comparison.csv
+            reports/evaluation_details.json
+            dvc.lock
+
+      # Step 14: Skip unnecessary retraining
       - name: Log status when retraining is skipped
-        if: steps.evaluate_drift.outputs.should_retrain != 'true'
+        if: steps.evaluate_drift.outputs.should_retrain == 'false'
         run: |
-          echo "✅ Production traffic distribution is healthy."
-          echo "Continuous retraining skipped to conserve compute and avoid redundant runs."
+          echo "No dataset-level drift detected in demonstration data."
+          echo "Continuous retraining skipped."
