@@ -1,0 +1,164 @@
+schema: '2.0'
+stages:
+  data_ingestion:
+    cmd: python src/data_ingestion.py
+    deps:
+    - path: data/raw/airline_passenger_satisfaction.csv
+      hash: md5
+      md5: cfa4c107f1ce8a628e89465edc8b6399
+      size: 12745316
+    - path: src/data_ingestion.py
+      hash: md5
+      md5: f5468bdc92d9de02b45167a2047c7aca
+      size: 596
+    outs:
+    - path: data/ingested/airline.csv
+      hash: md5
+      md5: 0a8d66f43645cd5e29a1a6cd4b2210e6
+      size: 13134171
+  data_preprocessing:
+    cmd: python src/data_preprocessing.py
+    deps:
+    - path: data/ingested/airline.csv
+      hash: md5
+      md5: 0a8d66f43645cd5e29a1a6cd4b2210e6
+      size: 13134171
+    - path: src/data_preprocessing.py
+      hash: md5
+      md5: d4a8c56c16c3af56e301da1e3d2a26c4
+      size: 1267
+    params:
+      params.yaml:
+        random_state: 42
+        test_size: 0.2
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: d0fa04e4b3bcb89a99a2a3f91d3757f1
+      size: 2053791
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 7047152e5bc4dd52b398cd58aea27f16
+      size: 8215325
+  feature_engineering:
+    cmd: python src/feature_engineering.py
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: d0fa04e4b3bcb89a99a2a3f91d3757f1
+      size: 2053791
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 7047152e5bc4dd52b398cd58aea27f16
+      size: 8215325
+    - path: src/feature_engineering.py
+      hash: md5
+      md5: de8b53c34a5d121264cc6ca0f1b8f629
+      size: 862
+    outs:
+    - path: data/processed/X_test.csv
+      hash: md5
+      md5: 83aea9e2b324cb85447a15b8d7989821
+      size: 2001826
+    - path: data/processed/X_train.csv
+      hash: md5
+      md5: 9208d1c519316ff72d2d4d9ad0805d30
+      size: 8007504
+    - path: data/processed/y_test.csv
+      hash: md5
+      md5: c769f1a90fb708d8cce80c59be0a0911
+      size: 77942
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: 105843a902067095811fb9cf58d2f311
+      size: 311726
+  model_building:
+    cmd: python src/model_building.py
+    deps:
+    - path: data/processed/X_train.csv
+      hash: md5
+      md5: 9208d1c519316ff72d2d4d9ad0805d30
+      size: 8007504
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: 105843a902067095811fb9cf58d2f311
+      size: 311726
+    - path: src/model_building.py
+      hash: md5
+      md5: f0c2b7eaeeb73897b8ec312c417f0a44
+      size: 16493
+    params:
+      params.yaml:
+        cv_folds: 3
+        experiment_name: Airline_DVC_Pipeline
+        measurement:
+          training_time_repeats: 1
+          prediction_n_samples: 10
+          prediction_repeats: 3
+        n_trials: 10
+        n_trials_heavy: 5
+        random_state: 42
+        selection:
+          max_accuracy_gap_pct: 5.0
+          accuracy_tolerance_pct: 1.0
+          weights:
+            model_size_mb: 0.4
+            training_time_seconds: 0.3
+            prediction_time_ms: 0.3
+          fallback_if_none_eligible: smallest_gap
+          gap_penalty_in_search: true
+          gap_penalty_weight: 1.0
+    outs:
+    - path: models
+      hash: md5
+      md5: ee4a02267cc045fc2944cee0fd2163e5.dir
+      size: 36827483
+      nfiles: 8
+    - path: reports/model_comparison.csv
+      hash: md5
+      md5: 5bdb1ee2078d0642cb3ed5e930aaae5a
+      size: 416
+    - path: reports/model_comparison.md
+      hash: md5
+      md5: 0a9c72e2fc80695c9c47c7646f09709f
+      size: 1211
+    - path: reports/model_selection.json
+      hash: md5
+      md5: 1b8abcb0fb190ab59ac0de76aba4c49a
+      size: 3959
+  model_evaluation:
+    cmd: python src/model_evaluation.py
+    deps:
+    - path: data/processed/X_test.csv
+      hash: md5
+      md5: 83aea9e2b324cb85447a15b8d7989821
+      size: 2001826
+    - path: data/processed/y_test.csv
+      hash: md5
+      md5: c769f1a90fb708d8cce80c59be0a0911
+      size: 77942
+    - path: models
+      hash: md5
+      md5: ee4a02267cc045fc2944cee0fd2163e5.dir
+      size: 36827483
+      nfiles: 8
+    - path: reports/model_selection.json
+      hash: md5
+      md5: 1b8abcb0fb190ab59ac0de76aba4c49a
+      size: 3959
+    - path: src/model_evaluation.py
+      hash: md5
+      md5: bbc16ecf7a470b6527e5a16996b1ded8
+      size: 2580
+    params:
+      params.yaml:
+        experiment_name: Airline_DVC_Pipeline
+    outs:
+    - path: reports/evaluation_details.json
+      hash: md5
+      md5: 1af7344ffd68c3923b76e15eede58bb2
+      size: 1632
+    - path: reports/metrics.json
+      hash: md5
+      md5: 73f3ee5358b73be2684ab303276cdf1b
+      size: 231

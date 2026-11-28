@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Airline MLOps Data Drift Monitoring</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; margin: 0; padding: 24px; color: #1e293b; }
+        .container { max-width: 900px; margin: 0 auto; }
+        .header { background: white; padding: 24px; border-radius: 12px; border: 1px solid #e2e8f0; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .badge { display: inline-block; padding: 6px 14px; border-radius: 16px; color: white; font-weight: bold; font-size: 14px; background: #10b981; }
+        .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 16px; }
+        .stat-card { background: #f1f5f9; padding: 12px; border-radius: 8px; text-align: center; }
+        .stat-num { font-size: 20px; font-weight: bold; color: #0f172a; }
+        .stat-label { font-size: 12px; color: #64748b; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h1 style="margin: 0 0 6px 0; font-size: 24px;">✈️ Production Data Drift Report</h1>
+                    <div style="color: #64748b; font-size: 13px;">Analyzed at: 2026-11-28T10:32:46.185291+00:00</div>
+                </div>
+                <div class="badge">DISTRIBUTION HEALTHY</div>
+            </div>
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-num">103904</div>
+                    <div class="stat-label">Reference Samples</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num">50</div>
+                    <div class="stat-label">Production Logs</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num">6 / 18</div>
+                    <div class="stat-label">Drifted Features</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num">33.33%</div>
+                    <div class="stat-label">Drift Share</div>
+                </div>
+            </div>
+        </div>
+        <h2 style="font-size: 18px; margin-bottom: 12px;">Feature Drift Tests (Kolmogorov-Smirnov)</h2>
+        
+        <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <strong style="font-size: 16px; color: #1e293b;">Age</strong>
+                <span style="background: #10b981; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">PASS</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: #64748b;">
+                <div>p-value: <b style="color: #0f172a;">0.0918</b></div>
+                <div>KS-statistic: <b style="color: #0f172a;">0.1720</b></div>
+                <div>Ref Mean: <b style="color: #0f172a;">39.40 (±15.15)</b></div>
+                <div>Prod Mean: <b style="color: #0f172a;">35.30 (±12.91)</b></div>
+            </div>
+        </div>
+        
+        <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <strong style="font-size: 16px; color: #1e293b;">Flight Distance</strong>
+                <span style="background: #ef4444; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">DRIFT</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: #64748b;">
+                <div>p-value: <b style="color: #0f172a;">0.0073</b></div>
+                <div>KS-statistic: <b style="color: #0f172a;">0.2326</b></div>
+                <div>Ref Mean: <b style="color: #0f172a;">1190.50 (±998.04)</b></div>
+                <div>Prod Mean: <b style="color: #0f172a;">1252.14 (±720.65)</b></div>
+            </div>
+        </div>
+        
+        <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <strong style="font-size: 16px; color: #1e293b;">Departure Delay</strong>
+                <span style="background: #ef4444; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">DRIFT</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: #64748b;">
+                <div>p-value: <b style="color: #0f172a;">0.0000</b></div>
+                <div>KS-statistic: <b style="color: #0f172a;">0.4848</b></div>
+                <div>Ref Mean: <b style="color: #0f172a;">14.72 (±38.24)</b></div>
+                <div>Prod Mean: <b style="color: #0f172a;">11.90 (±13.48)</b></div>
+            </div>
+        </div>
+        
+        <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <strong style="font-size: 16px; color: #1e293b;">Arrival Delay</strong>
+                <span style="background: #ef4444; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">DRIFT</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: #64748b;">
+                <div>p-value: <b style="color: #0f172a;">0.0000</b></div>
+                <div>KS-statistic: <b style="color: #0f172a;">0.5622</b></div>
+                <div>Ref Mean: <b style="color: #0f172a;">15.08 (±38.61)</b></div>
+                <div>Prod Mean: <b style="color: #0f172a;">14.92 (±12.46)</b></div>
+            </div>
+        </div>
+        
+        <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <strong style="font-size: 16px; color: #1e293b;">Departure and Arrival Time Convenience</strong>
+                <span style="background: #ef4444; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">DRIFT</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: #64748b;">
+                <div>p-value: <b style="color: #0f172a;">0.0301</b></div>
+                <div>KS-statistic: <b style="color: #0f172a;">0.2011</b></div>
+                <div>Ref Mean: <b style="color: #0f172a;">3.06 (±1.53)</b></div>
+                <div>Prod Mean: <b style="color: #0f172a;">3.46 (±1.27)</b></div>
+            </div>
+        </div>
+        
+        <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <strong style="font-size: 16px; color: #1e293b;">Ease of Online Booking</strong>
+                <span style="background: #ef4444; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">DRIFT</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: #64748b;">
+                <div>p-value: <b style="color: #0f172a;">0.0046</b></div>
+                <div>KS-statistic: <b style="color: #0f172a;">0.2422</b></div>
+                <div>Ref Mean: <b style="color: #0f172a;">2.76 (±1.40)</b></div>
+                <div>Prod Mean: <b style="color: #0f172a;">3.50 (±1.06)</b></div>
+            </div>
+        </div>
+        
+        <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <strong style="font-size: 16px; color: #1e293b;">Check-in Service</strong>
+                <span style="background: #10b981; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">PASS</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: #64748b;">
+                <div>p-value: <b style="color: #0f172a;">0.3911</b></div>
+                <div>KS-statistic: <b style="color: #0f172a;">0.1242</b></div>
+                <div>Ref Mean: <b style="color: #0f172a;">3.31 (±1.27)</b></div>
+                <div>Prod Mean: <b style="color: #0f172a;">3.70 (±1.06)</b></div>
+            </div>
+        </div>
+        
+        <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <strong style="font-size: 16px; color: #1e293b;">Online Boarding</strong>
+                <span style="background: #10b981; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">PASS</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: #64748b;">
+                <div>p-value: <b style="color: #0f172a;">0.3775</b></div>
+                <div>KS-statistic: <b style="color: #0f172a;">0.1256</b></div>
+                <div>Ref Mean: <b style="color: #0f172a;">3.25 (±1.35)</b></div>
+                <div>Prod Mean: <b style="color: #0f172a;">3.32 (±1.10)</b></div>
+            </div>
+        </div>
+        
+        <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <strong style="font-size: 16px; color: #1e293b;">Gate Location</strong>
+                <span style="background: #10b981; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">PASS</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: #64748b;">
+                <div>p-value: <b style="color: #0f172a;">0.1035</b></div>
+                <div>KS-statistic: <b style="color: #0f172a;">0.1686</b></div>
+                <div>Ref Mean: <b style="color: #0f172a;">2.98 (±1.28)</b></div>
+                <div>Prod Mean: <b style="color: #0f172a;">3.46 (±1.17)</b></div>
+            </div>
+        </div>
+        
+        <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <strong style="font-size: 16px; color: #1e293b;">On-board Service</strong>
+                <span style="background: #10b981; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">PASS</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: #64748b;">
+                <div>p-value: <b style="color: #0f172a;">0.5025</b></div>
+                <div>KS-statistic: <b style="color: #0f172a;">0.1136</b></div>
+                <div>Ref Mean: <b style="color: #0f172a;">3.38 (±1.29)</b></div>
+                <div>Prod Mean: <b style="color: #0f172a;">3.48 (±1.12)</b></div>
+            </div>
+        </div>
+        
+        <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <strong style="font-size: 16px; color: #1e293b;">Seat Comfort</strong>
+                <span style="background: #10b981; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">PASS</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: #64748b;">
+                <div>p-value: <b style="color: #0f172a;">0.2492</b></div>
+                <div>KS-statistic: <b style="color: #0f172a;">0.1409</b></div>
+                <div>Ref Mean: <b style="color: #0f172a;">3.44 (±1.32)</b></div>
+                <div>Prod Mean: <b style="color: #0f172a;">3.32 (±1.26)</b></div>
+            </div>
+        </div>
+        
+        <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <strong style="font-size: 16px; color: #1e293b;">Leg Room Service</strong>
+                <span style="background: #10b981; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">PASS</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: #64748b;">
+                <div>p-value: <b style="color: #0f172a;">0.6139</b></div>
+                <div>KS-statistic: <b style="color: #0f172a;">0.1040</b></div>
+                <div>Ref Mean: <b style="color: #0f172a;">3.35 (±1.32)</b></div>
+                <div>Prod Mean: <b style="color: #0f172a;">3.52 (±1.12)</b></div>
+            </div>
+        </div>
+        
+        <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <strong style="font-size: 16px; color: #1e293b;">Cleanliness</strong>
+                <span style="background: #10b981; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">PASS</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: #64748b;">
+                <div>p-value: <b style="color: #0f172a;">0.3472</b></div>
+                <div>KS-statistic: <b style="color: #0f172a;">0.1289</b></div>
+                <div>Ref Mean: <b style="color: #0f172a;">3.29 (±1.31)</b></div>
+                <div>Prod Mean: <b style="color: #0f172a;">3.34 (±1.09)</b></div>
+            </div>
+        </div>
+        
+        <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <strong style="font-size: 16px; color: #1e293b;">Food and Drink</strong>
+                <span style="background: #10b981; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">PASS</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: #64748b;">
+                <div>p-value: <b style="color: #0f172a;">0.3913</b></div>
+                <div>KS-statistic: <b style="color: #0f172a;">0.1242</b></div>
+                <div>Ref Mean: <b style="color: #0f172a;">3.20 (±1.33)</b></div>
+                <div>Prod Mean: <b style="color: #0f172a;">3.36 (±1.21)</b></div>
+            </div>
+        </div>
+        
+        <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <strong style="font-size: 16px; color: #1e293b;">In-flight Service</strong>
+                <span style="background: #10b981; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">PASS</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: #64748b;">
+                <div>p-value: <b style="color: #0f172a;">0.2763</b></div>
+                <div>KS-statistic: <b style="color: #0f172a;">0.1373</b></div>
+                <div>Ref Mean: <b style="color: #0f172a;">3.64 (±1.18)</b></div>
+                <div>Prod Mean: <b style="color: #0f172a;">3.68 (±1.24)</b></div>
+            </div>
+        </div>
+        
+        <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <strong style="font-size: 16px; color: #1e293b;">In-flight Wifi Service</strong>
+                <span style="background: #ef4444; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">DRIFT</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: #64748b;">
+                <div>p-value: <b style="color: #0f172a;">0.0306</b></div>
+                <div>KS-statistic: <b style="color: #0f172a;">0.2007</b></div>
+                <div>Ref Mean: <b style="color: #0f172a;">2.73 (±1.33)</b></div>
+                <div>Prod Mean: <b style="color: #0f172a;">3.14 (±1.04)</b></div>
+            </div>
+        </div>
+        
+        <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <strong style="font-size: 16px; color: #1e293b;">In-flight Entertainment</strong>
+                <span style="background: #10b981; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">PASS</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: #64748b;">
+                <div>p-value: <b style="color: #0f172a;">0.0544</b></div>
+                <div>KS-statistic: <b style="color: #0f172a;">0.1862</b></div>
+                <div>Ref Mean: <b style="color: #0f172a;">3.36 (±1.33)</b></div>
+                <div>Prod Mean: <b style="color: #0f172a;">3.14 (±1.04)</b></div>
+            </div>
+        </div>
+        
+        <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <strong style="font-size: 16px; color: #1e293b;">Baggage Handling</strong>
+                <span style="background: #10b981; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">PASS</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: #64748b;">
+                <div>p-value: <b style="color: #0f172a;">0.2540</b></div>
+                <div>KS-statistic: <b style="color: #0f172a;">0.1403</b></div>
+                <div>Ref Mean: <b style="color: #0f172a;">3.63 (±1.18)</b></div>
+                <div>Prod Mean: <b style="color: #0f172a;">3.46 (±1.04)</b></div>
+            </div>
+        </div>
+        
+    </div>
+</body>
+</html>

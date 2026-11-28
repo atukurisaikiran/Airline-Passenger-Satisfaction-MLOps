@@ -1,0 +1,51 @@
+timestamp,Gender,Customer Type,Type of Travel,Class,Age,Flight Distance,Departure Delay,Arrival Delay,Departure and Arrival Time Convenience,Ease of Online Booking,Check-in Service,Online Boarding,Gate Location,On-board Service,Seat Comfort,Leg Room Service,Cleanliness,Food and Drink,In-flight Service,In-flight Wifi Service,In-flight Entertainment,Baggage Handling,predicted_class,prob_Dissatisfied,prob_Satisfied
+2026-11-28T10:30:43.198899+00:00,Male,Loyal Customer,Personal Travel,Eco,65,3362,63,141.3,1,0,1,0,1,0,0,0,0,2,2,2,0,0,1,0.16,0.84
+2026-11-28T10:25:43.198914+00:00,Female,Loyal Customer,Personal Travel,Eco,60,3007,103,145.6,1,2,0,0,0,1,2,0,1,2,2,1,0,1,1,0.1277,0.8723
+2026-11-28T10:20:43.198920+00:00,Female,disloyal Customer,Business travel,Eco Plus,67,2861,106,99.4,0,1,0,2,0,2,0,0,2,2,0,1,1,1,0,0.9647,0.0353
+2026-11-28T10:15:43.198924+00:00,Female,Loyal Customer,Business travel,Eco,74,3505,87,140.5,0,0,1,1,1,1,0,0,0,1,1,0,1,1,0,0.9273,0.0727
+2026-11-28T10:10:43.198927+00:00,Female,Loyal Customer,Personal Travel,Eco,60,3715,113,143.2,0,1,0,1,0,0,0,0,2,1,0,1,1,2,0,0.8551,0.1449
+2026-11-28T10:05:43.198932+00:00,Female,Loyal Customer,Business travel,Business,60,3665,136,97.9,2,2,2,0,1,1,1,1,0,1,1,1,2,0,1,0.1507,0.8493
+2026-11-28T10:00:43.198935+00:00,Male,disloyal Customer,Business travel,Eco Plus,74,2780,195,214.0,1,2,0,2,0,0,0,2,0,1,2,2,2,0,1,0.1735,0.8265
+2026-11-28T09:55:43.198938+00:00,Female,Loyal Customer,Business travel,Eco Plus,68,3045,126,151.3,2,2,1,1,2,1,1,0,0,1,2,2,0,2,1,0.082,0.918
+2026-11-28T09:50:43.198941+00:00,Male,disloyal Customer,Personal Travel,Eco,58,3365,130,76.4,0,0,1,2,2,2,1,1,1,1,0,2,1,0,1,0.0904,0.9096
+2026-11-28T09:45:43.198944+00:00,Female,Loyal Customer,Business travel,Eco Plus,66,3687,117,159.5,1,1,1,2,0,1,0,1,1,1,0,2,0,1,1,0.2117,0.7883
+2026-11-28T09:40:43.198947+00:00,Male,disloyal Customer,Personal Travel,Business,58,2960,43,86.1,2,1,0,0,0,1,0,2,2,2,1,2,0,1,0,0.7779,0.2221
+2026-11-28T09:35:43.198951+00:00,Female,disloyal Customer,Business travel,Business,58,3107,118,165.4,1,1,1,1,0,0,0,0,0,2,1,2,0,1,1,0.1361,0.8639
+2026-11-28T09:30:43.198954+00:00,Male,Loyal Customer,Business travel,Business,63,2646,122,182.1,2,2,1,0,2,0,2,2,0,2,0,1,0,0,0,0.8095,0.1905
+2026-11-28T09:25:43.198957+00:00,Female,disloyal Customer,Business travel,Eco Plus,46,2601,218,93.1,1,0,0,1,0,0,0,0,1,2,1,2,1,1,0,0.8482,0.1518
+2026-11-28T09:20:43.198960+00:00,Male,Loyal Customer,Personal Travel,Eco Plus,48,3606,112,173.4,0,2,2,1,2,1,1,1,0,1,0,2,0,2,0,0.7505,0.2495
+2026-11-28T09:15:43.198970+00:00,Female,disloyal Customer,Business travel,Eco Plus,57,3878,132,148.6,0,2,0,1,1,2,0,1,1,0,1,0,1,2,1,0.0769,0.9231
+2026-11-28T09:10:43.198974+00:00,Male,Loyal Customer,Personal Travel,Eco Plus,53,3163,118,167.0,1,1,1,1,2,0,2,1,0,1,0,1,1,0,1,0.0874,0.9126
+2026-11-28T09:05:43.198977+00:00,Female,Loyal Customer,Personal Travel,Eco Plus,64,3701,73,215.4,2,2,1,1,2,0,0,1,2,0,0,1,2,2,1,0.0709,0.9291
+2026-11-28T09:00:43.198980+00:00,Male,disloyal Customer,Personal Travel,Business,54,3380,165,119.0,0,1,0,2,1,1,2,2,0,2,0,1,1,2,0,0.9471,0.0529
+2026-11-28T08:55:43.198983+00:00,Male,Loyal Customer,Business travel,Eco,50,2877,150,96.1,0,0,2,0,2,0,2,0,0,1,1,2,2,0,0,0.933,0.067
+2026-11-28T08:50:43.198986+00:00,Female,Loyal Customer,Business travel,Business,73,3380,151,90.0,0,1,1,2,0,2,0,0,1,2,1,2,1,1,0,0.8158,0.1842
+2026-11-28T08:45:43.198989+00:00,Female,disloyal Customer,Business travel,Eco Plus,60,3969,83,93.3,1,0,1,1,0,2,1,2,0,1,1,2,1,1,0,0.8664,0.1336
+2026-11-28T08:40:43.198992+00:00,Male,Loyal Customer,Business travel,Business,62,3182,176,126.5,1,1,1,0,2,0,2,0,0,2,0,0,1,1,0,0.8064,0.1936
+2026-11-28T08:35:43.198995+00:00,Female,Loyal Customer,Personal Travel,Eco Plus,50,3982,63,145.4,2,2,0,1,0,0,0,1,1,0,1,2,2,0,0,0.9563,0.0437
+2026-11-28T08:30:43.198998+00:00,Male,disloyal Customer,Personal Travel,Eco Plus,57,1890,143,142.5,2,2,1,0,2,1,0,0,2,0,1,0,2,2,1,0.1266,0.8734
+2026-11-28T08:25:43.199001+00:00,Male,disloyal Customer,Personal Travel,Business,62,3610,207,167.2,2,0,2,2,0,2,1,1,2,0,0,1,0,1,1,0.1629,0.8371
+2026-11-28T08:20:43.199004+00:00,Male,Loyal Customer,Business travel,Eco Plus,52,3243,80,130.6,1,0,1,0,0,2,2,2,1,1,2,2,2,1,1,0.1449,0.8551
+2026-11-28T08:15:43.199007+00:00,Female,Loyal Customer,Personal Travel,Eco,65,3050,97,195.4,1,0,1,0,2,0,2,0,1,0,0,0,2,0,1,0.1111,0.8889
+2026-11-28T08:10:43.199010+00:00,Male,disloyal Customer,Business travel,Eco Plus,57,3245,123,118.1,2,1,2,0,0,1,0,2,1,1,1,0,2,1,0,0.8645,0.1355
+2026-11-28T08:05:43.199013+00:00,Male,disloyal Customer,Personal Travel,Eco,59,2206,99,252.4,2,1,1,0,2,2,0,0,1,0,0,2,2,0,0,0.8558,0.1442
+2026-11-28T08:00:43.199016+00:00,Female,Loyal Customer,Business travel,Eco,57,3090,57,158.2,1,0,0,0,0,2,1,1,1,0,2,1,0,2,1,0.1381,0.8619
+2026-11-28T07:55:43.199019+00:00,Female,disloyal Customer,Business travel,Eco Plus,76,3378,122,91.4,2,2,0,1,0,1,1,2,2,1,0,1,2,0,0,0.8859,0.1141
+2026-11-28T07:50:43.199022+00:00,Female,Loyal Customer,Personal Travel,Business,61,3938,77,81.8,0,1,0,0,1,1,2,0,2,1,1,1,1,0,1,0.0725,0.9275
+2026-11-28T07:45:43.199025+00:00,Female,Loyal Customer,Personal Travel,Eco,53,2940,138,151.7,1,1,2,0,1,2,2,1,1,0,2,0,1,0,1,0.2472,0.7528
+2026-11-28T07:40:43.199028+00:00,Male,Loyal Customer,Personal Travel,Business,68,2795,83,119.9,2,1,1,2,2,2,0,2,0,1,1,0,2,0,1,0.1124,0.8876
+2026-11-28T07:35:43.199031+00:00,Male,Loyal Customer,Personal Travel,Eco,52,2949,181,162.1,1,0,0,0,1,1,2,2,1,0,2,0,2,2,0,0.8499,0.1501
+2026-11-28T07:30:43.199034+00:00,Male,Loyal Customer,Business travel,Eco Plus,63,3657,88,151.3,0,0,2,2,2,2,1,0,0,1,2,0,1,2,1,0.0853,0.9147
+2026-11-28T07:25:43.199037+00:00,Male,disloyal Customer,Personal Travel,Eco Plus,46,3364,107,126.7,1,0,1,1,1,0,1,0,1,2,0,1,1,1,1,0.1122,0.8878
+2026-11-28T07:20:43.199040+00:00,Female,disloyal Customer,Personal Travel,Eco,51,2935,152,91.9,1,0,2,0,0,0,0,0,1,2,0,2,0,2,1,0.0598,0.9402
+2026-11-28T07:15:43.199043+00:00,Male,disloyal Customer,Personal Travel,Eco Plus,63,3456,70,61.8,1,0,0,2,2,1,1,1,2,2,1,0,1,2,0,0.7594,0.2406
+2026-11-28T07:10:43.199046+00:00,Male,disloyal Customer,Business travel,Eco,67,3248,129,109.9,1,2,0,2,2,1,1,0,0,2,0,0,1,1,0,0.9012,0.0988
+2026-11-28T07:05:43.199049+00:00,Female,Loyal Customer,Business travel,Eco Plus,63,3684,172,168.5,0,2,0,1,0,1,1,2,0,2,0,1,2,2,1,0.1977,0.8023
+2026-11-28T07:00:43.199052+00:00,Male,Loyal Customer,Personal Travel,Business,61,2848,55,139.6,1,0,2,0,2,0,1,2,2,0,2,2,1,0,0,0.8826,0.1174
+2026-11-28T06:55:43.199055+00:00,Male,Loyal Customer,Business travel,Eco Plus,59,3036,127,73.9,1,1,2,0,2,2,0,0,2,2,0,2,0,0,0,0.9138,0.0862
+2026-11-28T06:50:43.199057+00:00,Male,Loyal Customer,Personal Travel,Business,50,3003,130,137.8,2,0,0,2,1,0,0,0,2,2,2,1,1,1,0,0.8386,0.1614
+2026-11-28T06:45:43.199060+00:00,Male,disloyal Customer,Business travel,Eco Plus,56,2468,151,147.3,1,2,2,0,2,2,2,2,2,2,2,1,2,1,0,0.7703,0.2297
+2026-11-28T06:40:43.199063+00:00,Male,Loyal Customer,Business travel,Business,58,3348,70,90.2,2,2,0,2,0,0,1,1,0,2,2,2,2,1,0,0.948,0.052
+2026-11-28T06:35:43.199066+00:00,Male,Loyal Customer,Business travel,Eco Plus,70,3330,67,136.9,0,1,0,0,1,2,2,0,0,1,1,0,1,0,0,0.9568,0.0432
+2026-11-28T06:30:43.199069+00:00,Female,disloyal Customer,Business travel,Business,64,3202,140,132.6,0,2,1,2,1,0,0,0,1,0,1,2,2,2,0,0.9211,0.0789
+2026-11-28T06:25:43.199072+00:00,Female,disloyal Customer,Personal Travel,Eco,47,3082,131,78.6,0,0,2,0,0,1,0,2,1,2,1,1,0,0,0,0.813,0.187

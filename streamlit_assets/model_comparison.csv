@@ -1,0 +1,7 @@
+model_name,cv_train_accuracy,cv_val_accuracy,gap_pct,training_time_seconds,prediction_time_ms,model_size_mb
+GradientBoosting,0.9681,0.9606,0.75,16.046,5.5074,1.6302
+RandomForest,0.9634,0.956,0.74,5.6341,47.099,29.0696
+DecisionTree,0.9694,0.9518,1.75,1.0152,5.0291,0.1464
+KNN,0.9198,0.9115,0.83,0.1043,5.5535,3.2107
+SVM,0.874,0.8733,0.06,1.8082,5.0206,0.9075
+GaussianNB,0.8464,0.8462,0.02,0.7875,5.9258,0.0072
